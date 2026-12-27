@@ -27,7 +27,6 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 DATA_DIR = SCRIPT_DIR / "data"
 
 CONTACT_FILE = DATA_DIR / "contact_emails.json"
-TRACKER_FILE = DATA_DIR / "apply_tracker.csv"
 
 # Headers to mimic browser
 HEADERS = {
@@ -334,7 +333,7 @@ def scrape_fb_groups(max_results_per_query: int = 10) -> dict:
 
 
 def add_to_pipeline(companies: dict, dry_run: bool = True):
-    """Add discovered companies to contact_emails.json and apply_tracker.csv."""
+    """Add discovered companies to contact_emails.json."""
     # Load existing contacts
     if os.path.exists(CONTACT_FILE):
         with open(CONTACT_FILE) as f:
@@ -385,9 +384,6 @@ def add_to_pipeline(companies: dict, dry_run: bool = True):
     with open(CONTACT_FILE, "w") as f:
         json.dump(contacts, f, indent=2, ensure_ascii=False)
     print(f"Saved to {CONTACT_FILE}")
-
-    # TODO: Add to tracker CSV
-    print("(Tracker CSV update not yet implemented)")
 
 
 def main():
